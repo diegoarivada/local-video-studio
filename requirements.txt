@@ -1,5 +1,5 @@
 # Install PyTorch first (see README / install.ps1), then: pip install -r requirements.txt
 chatterbox-tts==0.1.7
-imageio-ffmpeg==0.8.1
+imageio-ffmpeg==0.8.2
 soundfile==0.14.0
 numpy==2.5.5
