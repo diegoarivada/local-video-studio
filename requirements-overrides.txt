@@ -7,7 +7,7 @@ transformers==5.24.1
 tokenizers==0.23.3
 safetensors==0.8.0
 diffusers==0.43.0
-gradio==6.32.0
+gradio==6.33.0
 gradio_client==2.7.2
 hf-gradio==0.4.1
 starlette==1.10.0
