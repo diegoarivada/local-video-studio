@@ -14,6 +14,12 @@ updates:
       # gradio 6.33 caps this at 0.2.2.
       - dependency-name: audioop-lts
         versions: [">0.2.2"]
+      # transformers 5.27 caps tokenizers below 0.24.
+      - dependency-name: tokenizers
+        versions: [">=0.24"]
+      # gradio 6.33 caps tomlkit below 0.15.
+      - dependency-name: tomlkit
+        versions: [">=0.15"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
