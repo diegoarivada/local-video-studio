@@ -7,7 +7,7 @@
 # huggingface-hub must be 2.4+ for transformers 5.26+ (Chatterbox alone leaves it on 1.x).
 pillow==13.0.0
 transformers==5.27.1
-tokenizers==0.23.3
+tokenizers==1.0.0
 safetensors==0.8.0
 diffusers==0.43.0
 gradio==6.33.0
