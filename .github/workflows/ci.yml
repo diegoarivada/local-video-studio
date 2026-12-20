@@ -20,4 +20,36 @@ jobs:
       - name: Audit pinned dependencies
         run: |
           python -m pip install -q pip-audit
-          pip-audit -r requirements.txt --no-deps --disable-pip
+          # Two setuptools 81 advisories don't apply here; see SECURITY.md "Accepted dependency advisories".
+          pip-audit -r requirements.txt -r requirements-overrides.txt --no-deps --disable-pip \
+            --ignore-vuln GHSA-xmj3-9gf7-h52w --ignore-vuln PYSEC-2026-3447
+
+  # Installs the real stack the way install.sh does (CPU torch) and checks that the
+  # overrides still fit together. Catches Dependabot bumps that need new dependencies,
+  # which --no-deps would otherwise skip silently.
+  install-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install stack
+        run: |
+          python -m pip install -q --upgrade pip
+          python -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q -r requirements.txt
+          python -m pip install -q --no-deps -r requirements-overrides.txt
+      - name: No conflicts besides Chatterbox's own hard pins
+        run: |
+          out=$(python -m pip check | grep -v '^chatterbox-tts ' || true)
+          if [ -n "$out" ]; then echo "$out"; exit 1; fi
+      - name: Chatterbox and its watermarker load
+        run: |
+          python -W ignore -c "
+          import perth
+          assert perth.PerthImplicitWatermarker is not None, 'perth watermarker failed to import (pkg_resources?)'
+          from chatterbox.tts import ChatterboxTTS
+          import transformers, diffusers, gradio
+          print('ok', transformers.__version__)
+          "
