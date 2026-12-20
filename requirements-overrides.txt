@@ -19,7 +19,7 @@ setuptools==81.0.0
 huggingface-hub==2.8.0
 httpx2==2.18.1
 httpcore2==2.18.1
-truststore==0.10.4
+truststore==0.10.5
 # new transformers dependency (5.26+)
 kernels==0.19.3
 tomlkit==0.13.3
