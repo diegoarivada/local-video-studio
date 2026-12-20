@@ -22,7 +22,7 @@ httpcore2==2.18.1
 truststore==0.10.5
 # new transformers dependency (5.26+)
 kernels==0.19.3
-tomlkit==0.13.3
+tomlkit==0.14.0
 # gradio 6.33 caps this at 0.2.2
 audioop-lts==0.2.2
 # new gradio dependency (6.33.1+)
