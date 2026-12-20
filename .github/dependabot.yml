@@ -4,6 +4,16 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # 82+ removes pkg_resources, which Chatterbox's watermarker (perth) imports.
+      - dependency-name: setuptools
+        versions: [">=82"]
+      # transformers/diffusers/gradio cap huggingface-hub below 3.
+      - dependency-name: huggingface-hub
+        versions: [">=3"]
+      # gradio 6.33 caps this at 0.2.2.
+      - dependency-name: audioop-lts
+        versions: [">0.2.2"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

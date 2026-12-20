@@ -1,7 +1,10 @@
 # Security overrides, applied after requirements.txt with --no-deps (see install.ps1 / install.sh).
 # chatterbox-tts 0.1.7 hard-pins older gradio/transformers/diffusers that have known CVEs.
-# This set was checked November 12, 2026: Chatterbox still generates speech and Pillow 13 works.
-# setuptools stays at 81.0.0: 82+ removes pkg_resources, which Chatterbox's watermarker imports.
+# This set was checked December 20, 2026: Chatterbox imports, the Perth watermarker loads, and pip check
+# shows only Chatterbox's own hard pins. CI's install-smoke job re-checks it on every PR.
+# Because of --no-deps, every new dependency a bumped package needs must be listed here too.
+# setuptools stays at 81.0.0: 82+ removes pkg_resources, which Chatterbox's watermarker (perth) imports.
+# huggingface-hub must be 2.4+ for transformers 5.26+ (Chatterbox alone leaves it on 1.x).
 pillow==13.0.0
 transformers==5.26.0
 tokenizers==0.23.3
@@ -11,4 +14,14 @@ gradio==6.33.0
 gradio_client==2.7.2
 hf-gradio==0.4.1
 starlette==1.10.0
-setuptools==84.2.1
+setuptools==81.0.0
+# huggingface-hub 2.x and its new dependencies
+huggingface-hub==2.8.0
+httpx2==2.18.1
+httpcore2==2.18.1
+truststore==0.10.4
+# new transformers dependency (5.26+)
+kernels==0.19.3
+tomlkit==0.13.3
+# gradio 6.33 caps this at 0.2.2
+audioop-lts==0.2.2
