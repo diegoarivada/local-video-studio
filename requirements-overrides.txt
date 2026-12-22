@@ -13,7 +13,7 @@ diffusers==0.43.0
 gradio==6.33.1
 gradio_client==2.7.2
 hf-gradio==0.4.1
-starlette==1.10.0
+starlette==1.11.2
 setuptools==81.0.0
 # huggingface-hub 2.x and its new dependencies
 huggingface-hub==2.8.0
