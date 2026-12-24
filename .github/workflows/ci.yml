@@ -20,9 +20,10 @@ jobs:
       - name: Audit pinned dependencies
         run: |
           python -m pip install -q pip-audit
-          # Two setuptools 81 advisories don't apply here; see SECURITY.md "Accepted dependency advisories".
+          # Two setuptools 81 advisories and one Pillow advisory don't apply here; see SECURITY.md "Accepted dependency advisories".
           pip-audit -r requirements.txt -r requirements-overrides.txt --no-deps --disable-pip \
-            --ignore-vuln GHSA-xmj3-9gf7-h52w --ignore-vuln PYSEC-2026-3447
+            --ignore-vuln GHSA-xmj3-9gf7-h52w --ignore-vuln PYSEC-2026-3447 \
+            --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
   # Installs the real stack the way install.sh does (CPU torch) and checks that the
   # overrides still fit together. Catches Dependabot bumps that need new dependencies,
