@@ -22,3 +22,11 @@ Please report security issues privately through GitHub's **Report a vulnerabilit
 | PYSEC-2026-3447 | `MANIFEST.in` exclusions when building an sdist on macOS | This project never builds an sdist with setuptools. |
 
 Drop the pin and the ignores as soon as `resemble-perth` stops importing `pkg_resources`.
+
+CI also ignores one Pillow advisory, which has no fixed release as of December 23, 2026:
+
+| Advisory | What it affects | Why it doesn't apply |
+|---|---|---|
+| GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940) | A crash in `ImageMath` divide or modulo on a crafted image | Neither this project nor its pinned Python packages use `ImageMath`. |
+
+Drop this ignore and update Pillow as soon as a fixed release is out.
