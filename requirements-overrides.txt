@@ -18,7 +18,7 @@ setuptools==81.0.0
 # huggingface-hub 2.x and its new dependencies
 huggingface-hub==2.8.0
 httpx2==2.18.1
-httpcore2==2.18.1
+httpcore2==2.18.2
 truststore==0.10.5
 # new transformers dependency (5.26+)
 kernels==0.19.3
