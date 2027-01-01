@@ -20,6 +20,12 @@ updates:
       # gradio 6.33 caps tomlkit below 0.15.
       - dependency-name: tomlkit
         versions: [">=0.15"]
+    groups:
+      # httpx2 pins the exact matching httpcore2, so they must move together.
+      httpx2:
+        patterns:
+          - "httpx2"
+          - "httpcore2"
   - package-ecosystem: github-actions
     directory: /
     schedule:
