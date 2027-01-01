@@ -20,6 +20,9 @@ updates:
       # gradio 6.33 caps tomlkit below 0.15.
       - dependency-name: tomlkit
         versions: [">=0.15"]
+      # numba 0.68 (Chatterbox needs it) caps numpy below 2.6.
+      - dependency-name: numpy
+        versions: [">=2.6"]
     groups:
       # httpx2 pins the exact matching httpcore2, so they must move together.
       httpx2:
